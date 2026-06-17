@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DannyByte | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio de DannyByte - Full Stack Developer con experiencia en React, Node.js, TypeScript y mas."
+    />
+    <meta name="author" content="DannyByte" />
+    <meta
+      name="keywords"
+      content="DannyByte,Full Stack Developer,React,Node.js,TypeScript,Portfolio"
+    />
+    <link rel="icon" href="img/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Particles.js (CDN) -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="noise-overlay">
+    <!-- Custom Cursor -->
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+      <div class="loader-logo">
+        <span class="gradient-text">&lt;DannyByte/&gt;</span>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-progress" id="loaderProgress"></div>
+      </div>
+      <p class="loader-text"><span id="loaderPercent">0</span>%</p>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+      <nav class="nav-container">
+        <a href="#home" class="nav-logo">
+          <span class="gradient-text">&lt;DannyByte/&gt;</span>
+          <span class="logo-underline"></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-mobile">
+          <button
+            class="theme-toggle-mobile"
+            id="themeToggleMobile"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+            </svg>
+          </button>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            <svg
+              class="icon-menu"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg
+              class="icon-close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-content">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-aurora">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+      </div>
+      <div class="grid-bg"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="container hero-container">
+        <div class="hero-text">
+          <div class="badge" data-animate>
+            <span class="badge-dot"></span>
+            <span>Available for work</span>
+          </div>
+
+          <p class="hero-greeting" data-animate data-delay="100">
+            Hello, it's me
+          </p>
+
+          <h1 class="hero-title" data-animate data-delay="200">
+            <span class="glitch-text" data-text="DannyByte">DannyByte</span>
+          </h1>
+
+          <div class="hero-role" data-animate data-delay="300">
+            <span class="text-muted">and I'm a </span>
+            <span class="gradient-text hero-role-typed" id="typewriter"></span>
+            <span class="cursor-blink">|</span>
+          </div>
+
+          <p class="hero-description" data-animate data-delay="400">
+            Full Stack Developer with over 3 years of experience building
+            responsive web applications. Expertise in website design, frontend
+            and backend development, and delivering scalable solutions.
+          </p>
+
+          <div class="hero-social" data-animate data-delay="500">
+            <a
+              href="https://www.linkedin.com/in/daniel-ceballos-188593254/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              data-cursor-hover
+              data-cursor-text="LinkedIn"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://wa.link/hjan7f"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              data-cursor-hover
+              data-cursor-text="WhatsApp"
+              aria-label="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/cpd.55/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              data-cursor-hover
+              data-cursor-text="Instagram"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-cta" data-animate data-delay="700">
+            <a href="#about" class="btn btn-primary" data-cursor-hover
+              >More About Me</a
+            >
+            <a href="#contact" class="btn btn-secondary" data-cursor-hover
+              >Contact Me</a
+            >
+            <a
+              href="img/CV Daniel Ceballos TI.pdf"
+              target="_blank"
+              download
+              class="btn btn-tertiary"
+              data-cursor-hover
+              data-cursor-text="PDF"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+              Download CV
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="profile-image-wrapper">
+            <div class="profile-morph"></div>
+            <div class="profile-ring"></div>
+            <div class="profile-image">
+              <img src="img/Danny.png" alt="DannyByte Profile" />
+              <div class="scanline"></div>
+            </div>
+            <div class="floating-tag" style="top: 20%; right: -20px">React</div>
+            <div class="floating-tag" style="top: 40%; left: -20px">TS</div>
+            <div class="floating-tag" style="top: 60%; right: -20px">Node</div>
+            <div class="floating-tag" style="top: 80%; left: -20px">Py</div>
+          </div>
+
+          <div class="code-terminal">
+            <div class="terminal-header">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">developer.ts</span>
+            </div>
+            <div class="terminal-body" id="terminalBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span class="scroll-text">Scroll Down</span>
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 01</span>
+          <h2 class="section-title">
+            About <span class="gradient-text">Me</span>
+          </h2>
+          <p class="section-subtitle">Get to know who I am and what I do</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image" data-animate>
+            <div class="about-image-wrapper">
+              <img src="img/dDany.png" alt="DannyByte About" />
+              <div class="about-image-glow"></div>
+            </div>
+            <div class="experience-card">
+              <span class="experience-number">3+</span>
+              <span class="experience-label">Years of<br />Experience</span>
+            </div>
+          </div>
+
+          <div class="about-content" data-animate data-delay="200">
+            <h3 className="about-heading">
+              Full Stack Developer & UI/UX Designer
+            </h3>
+            <p class="about-text">
+              I'm Daniel, a passionate Full Stack Developer with over 3 years of
+              experience creating modern web applications. I specialize in
+              building scalable solutions using technologies like React,
+              Node.js, TypeScript, and modern databases.
+            </p>
+            <p class="about-text">
+              My approach combines clean code, intuitive user experience, and
+              performance optimization. I love taking ideas from concept to
+              production, working across the entire stack from database design
+              to pixel-perfect interfaces.
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-number" data-target="15">0</span>
+                <span class="stat-label">Projects Completed</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" data-target="8">0</span>
+                <span class="stat-label">Happy Clients</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" data-target="3">0</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" data-target="12">0</span>
+                <span class="stat-label">Technologies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 02</span>
+          <h2 class="section-title">
+            My <span class="gradient-text">Services</span>
+          </h2>
+          <p class="section-subtitle">What I can do for you</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-animate data-spotlight>
+            <div class="service-spotlight"></div>
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="service-title">Frontend Development</h3>
+            <p class="service-description">
+              Building responsive, animated, and accessible web applications
+              with React, Next.js, and modern CSS frameworks. Pixel-perfect
+              implementations with smooth interactions.
+            </p>
+            <ul class="service-features">
+              <li>React & Next.js apps</li>
+              <li>Responsive design</li>
+              <li>Animations & micro-interactions</li>
+              <li>Performance optimization</li>
+            </ul>
+          </article>
+
+          <article
+            class="service-card"
+            data-animate
+            data-delay="150"
+            data-spotlight
+          >
+            <div class="service-spotlight"></div>
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <h3 class="service-title">Backend Development</h3>
+            <p class="service-description">
+              Designing robust REST APIs and microservices with Node.js,
+              Express, and TypeScript. Database modeling, authentication, and
+              cloud deployment included.
+            </p>
+            <ul class="service-features">
+              <li>REST API design</li>
+              <li>Database modeling (SQL/NoSQL)</li>
+              <li>JWT authentication</li>
+              <li>Cloud deployment (AWS/Vercel)</li>
+            </ul>
+          </article>
+
+          <article
+            class="service-card"
+            data-animate
+            data-delay="300"
+            data-spotlight
+          >
+            <div class="service-spotlight"></div>
+            <div class="service-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+            </div>
+            <h3 class="service-title">UI/UX Design</h3>
+            <p class="service-description">
+              Creating intuitive user interfaces and seamless user experiences.
+              From wireframes to high-fidelity prototypes, I design products
+              users love to use.
+            </p>
+            <ul class="service-features">
+              <li>Wireframing & prototyping</li>
+              <li>Design systems</li>
+              <li>User research</li>
+              <li>Interactive prototypes</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 03</span>
+          <h2 class="section-title">
+            My <span class="gradient-text">Skills</span>
+          </h2>
+          <p class="section-subtitle">Technologies I work with</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="tech-cloud" data-animate>
+            <span class="tech-tag" data-level="95">React</span>
+            <span class="tech-tag" data-level="90">TypeScript</span>
+            <span class="tech-tag" data-level="92">JavaScript</span>
+            <span class="tech-tag" data-level="88">Next.js</span>
+            <span class="tech-tag" data-level="85">Node.js</span>
+            <span class="tech-tag" data-level="80">Python</span>
+            <span class="tech-tag" data-level="90">HTML5</span>
+            <span class="tech-tag" data-level="88">CSS3</span>
+            <span class="tech-tag" data-level="85">Tailwind CSS</span>
+            <span class="tech-tag" data-level="82">PostgreSQL</span>
+            <span class="tech-tag" data-level="80">MongoDB</span>
+            <span class="tech-tag" data-level="78">Docker</span>
+            <span class="tech-tag" data-level="85">Git</span>
+            <span class="tech-tag" data-level="75">AWS</span>
+            <span class="tech-tag" data-level="82">Figma</span>
+            <span class="tech-tag" data-level="70">GraphQL</span>
+          </div>
+
+          <div class="skill-bars" data-animate data-delay="200">
+            <div class="skill-bar">
+              <div class="skill-info">
+                <span class="skill-name">Frontend Development</span>
+                <span class="skill-percent">95%</span>
+              </div>
+              <div class="skill-progress">
+                <div class="skill-progress-fill" data-progress="95"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-info">
+                <span class="skill-name">Backend Development</span>
+                <span class="skill-percent">88%</span>
+              </div>
+              <div class="skill-progress">
+                <div class="skill-progress-fill" data-progress="88"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-info">
+                <span class="skill-name">UI/UX Design</span>
+                <span class="skill-percent">82%</span>
+              </div>
+              <div class="skill-progress">
+                <div class="skill-progress-fill" data-progress="82"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-info">
+                <span class="skill-name">Database & DevOps</span>
+                <span class="skill-percent">78%</span>
+              </div>
+              <div class="skill-progress">
+                <div class="skill-progress-fill" data-progress="78"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 04</span>
+          <h2 class="section-title">
+            My <span class="gradient-text">Journey</span>
+          </h2>
+          <p class="section-subtitle">Education and experience timeline</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-line"></div>
+
+          <div class="timeline-item timeline-left" data-animate>
+            <div class="timeline-content">
+              <div class="timeline-icon work">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <span class="timeline-date">2024 - Present</span>
+              <h3 class="timeline-title">Full Stack Developer</h3>
+              <p class="timeline-company">Freelance</p>
+              <p class="timeline-description">
+                Developing modern web applications for clients worldwide.
+                Specializing in React, Next.js, and Node.js solutions with focus
+                on performance and UX.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="timeline-item timeline-right"
+            data-animate
+            data-delay="150"
+          >
+            <div class="timeline-content">
+              <div class="timeline-icon education">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>  
+              </div>
+              <span class="timeline-date">2025 - Present</span>
+              <h3 class="timeline-title">software engineer</h3>
+              <p class="timeline-company">
+                Unicuces Higher Education Center University Corporation
+              </p>
+              <p class="timeline-description">
+                SYSTEMS ENGINEERING PROFESSIONAL with the ability to integrate
+                theoretical and practical knowledge with the skills developed in
+                their technological level training with scientific knowledge
+                based on basic sciences, applied engineering sciences and human
+                sciences
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="timeline-item timeline-left"
+            data-animate
+            data-delay="300"
+          >
+            <div class="timeline-content">
+              <div class="timeline-icon education">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <span class="timeline-date">2021 - 2024</span>
+              <h3 class="timeline-title">software development technologist</h3>
+              <p class="timeline-company">
+                EAE School of Technological Studies
+              </p>
+              <p class="timeline-description">
+                Specialized in web technologies and software engineering.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 05</span>
+          <h2 class="section-title">
+            Featured <span class="gradient-text">Projects</span>
+          </h2>
+          <p class="section-subtitle">Some of my recent work</p>
+        </div>
+
+        <div class="projects-grid">
+          <article
+            class="project-card"
+            data-animate
+            data-tilt
+            data-cursor-hover
+            data-cursor-text="View"
+          >
+            <div class="project-image">
+              <img src="img/proyecto1.jpg" alt="EAE Project" />
+              <div class="project-overlay">
+                <button class="project-view" data-modal="modal-eae">
+                  View Project
+                </button>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">EAE Platform</h3>
+              <p class="project-description">
+                EAE News is a mobile application designed to connect students
+                with the EAE Corporation's educational community.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Firabase</span>
+                <span class="project-tag">PostgreSQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="project-card"
+            data-animate
+            data-delay="150"
+            data-tilt
+            data-cursor-hover
+            data-cursor-text="View"
+          >
+            <div class="project-image">
+              <img src="img/Menu digital.jpg" alt="Chichos Project" />
+              <div class="project-overlay">
+                <button class="project-view" data-modal="modal-chichos">
+                  View Project
+                </button>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Chichos Asados y comidas rapidas</h3>
+              <p class="project-description">
+                Chichos Asados y Comidas Rápidas is a digital project created to
+                make ordering fast, simple, and direct through WhatsApp.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">PostgreSQL</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Modals -->
+    <div class="modal" id="modal-eae">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <img src="img/proyecto1.jpg" alt="EAE" class="modal-image" />
+        <h3 class="modal-title">EAE Platform</h3>
+        <p class="modal-text">
+          EAE News is a mobile application designed to connect students with the
+          EAE Corporation's educational community.
+        </p>
+        <div class="modal-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">PostgreSQL</span>
+          <span class="project-tag">Firabase</span>
+        </div>
+        <div class="modal-links">
+          <a
+            href="https://github.com/DannyByteDev/eae"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live Demo</a
+          >
+          <a
+            href="https://github.com/DannyByteDev/eae"
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Repository</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-chichos">
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <img src="img/Menu digital.jpg" alt="Chichos" class="modal-image" />
+        <h3 class="modal-title">Chichos Asados y comidas rapidas</h3>
+        <p class="modal-text">
+          Chichos Asados y Comidas Rápidas is a digital project created to make
+          ordering fast, simple, and direct through WhatsApp. Our goal is to
+          provide a practical, modern, and accessible experience from any
+          device, allowing customers to browse the menu, select products, and
+          send their order in just a few steps. This website was developed with
+          user comfort in mind, optimized for mobile devices, and focused on
+          delivering a clear and reliable experience.
+        </p>
+        <div class="modal-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">PostgreSQL</span>
+        </div>
+        <div class="modal-links">
+          <a
+            href="https://www.chichosasadosycomidasrapidas.com/"
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live Demo</a
+          >
+          <a
+            href="https://github.com/DannyByteDev/chichos-menu"
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Repository</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <span class="section-tag">// 07</span>
+          <h2 class="section-title">
+            Get In <span class="gradient-text">Touch</span>
+          </h2>
+          <p class="section-subtitle">Let's build something amazing together</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info" data-animate>
+            <h3 class="contact-heading">Let's talk about your project</h3>
+            <p class="contact-text">
+              I'm always open to discussing new projects, creative ideas, or
+              opportunities to be part of your visions. Feel free to reach out
+              through any of these channels.
+            </p>
+
+            <div class="contact-links">
+              <a
+                href="https://www.linkedin.com/in/daniel-ceballos-188593254/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                data-cursor-hover
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://wa.link/hjan7f"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                data-cursor-hover
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href="https://www.instagram.com/cpd.55/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+                data-cursor-hover
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                  />
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <form
+            class="contact-form"
+            id="contactForm"
+            action="https://formsubmit.co/ceballosdaniel505@gmail.com"
+            method="POST"
+            data-animate
+            data-delay="200"
+          >
+            <!-- FormSubmit hidden configuration fields -->
+            <input
+              type="hidden"
+              name="_subject"
+              value="New message from DannyByte Portfolio!"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://dannybytedev.github.io/PortfolioDannyByte/"
+            />
+            <!-- Honeypot anti-spam: bots fill this, humans don't -->
+            <input
+              type="text"
+              name="_honey"
+              style="display: none"
+              tabindex="-1"
+              autocomplete="off"
+            />
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder=" "
+              />
+              <label for="name">Your Name</label>
+              <div class="form-line"></div>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder=" "
+              />
+              <label for="email">Your Email</label>
+              <div class="form-line"></div>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                placeholder=" "
+              />
+              <label for="subject">Subject</label>
+              <div class="form-line"></div>
+            </div>
+
+            <div class="form-group">
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder=" "
+              ></textarea>
+              <label for="message">Your Message</label>
+              <div class="form-line"></div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-full"
+              data-cursor-hover
+            >
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loader" hidden>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="
+                    width: 18px;
+                    height: 18px;
+                    animation: spin 1s linear infinite;
+                    display: inline-block;
+                    vertical-align: middle;
+                    margin-right: 8px;
+                  "
+                >
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
+                Sending...
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span class="gradient-text footer-logo">&lt;DannyByte/&gt;</span>
+            <p class="footer-text">
+              Full Stack Developer building modern web experiences.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          <div class="footer-social">
+            <a
+              href="https://www.linkedin.com/in/daniel-ceballos-188593254/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              data-cursor-hover
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://github.com/dannybytedev"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              data-cursor-hover
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/cpd.55/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              data-cursor-hover
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 DannyByte. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      aria-label="Back to top"
+      data-cursor-hover
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="12" y1="19" x2="12" y2="5" />
+        <polyline points="5 12 12 5 19 12" />
+      </svg>
+    </button>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
